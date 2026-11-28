@@ -85,10 +85,9 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 <h1 class="fade-in" style="margin: 0; max-width: 14em; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(34px, 4vw, 50px); line-height: 1.04">Whenever you’re ready, I’m here.</h1>
 <span aria-hidden="true" style="display: block; width: 64px; height: 3px; border-radius: 2px; background: #C8962E"></span>
 <p style="margin: 0; max-width: 32em; color: #EFE6DA">Choosing a therapist can feel like a lot, whether it’s your first time or you’ve had therapy before. It’s completely normal to feel unsure or to have questions.</p>
-<p style="margin: 0; max-width: 32em; color: #EFE6DA">Send me a message or an email to arrange a free, no-pressure 15-minute online meeting. There’s no obligation and no need to decide on the spot. It’s simply a chance to see whether we’re a good fit.</p>
+<p style="margin: 0; max-width: 32em; color: #EFE6DA">Send me a message to arrange a free, no-pressure 15-minute online meeting. There’s no obligation and no need to decide on the spot. It’s simply a chance to see whether we’re a good fit.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
 <a href="#message" class="btn-paper" style="background: #F7EEE4; color: #7F5545; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600">Send a message</a>
-<a href="mailto:[YOUR EMAIL]" class="btn-ghost" style="background: transparent; color: #F7EEE4; border: 2px solid #F7EEE4; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-weight: 500">Email me</a>
 </div>
 </div>
 </div>
@@ -99,15 +98,11 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 <h2 style="margin: 0; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1">Send me a message</h2>
 <p style="margin: 0; color: #55534A">Share as much or as little as you like. A line or two about what’s bringing you, and when suits you, is plenty. I’ll reply by email, usually within two working days.</p>
 <div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px; margin-top: 8px">
-<span style="font-weight: 600; color: #5E5E46">Email</span>
-<a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px">
 <span style="font-weight: 600; color: #5E5E46">Where</span>
 <span style="color: #55534A">A bell tent between Tipton St John and Newton Poppleford, East Devon. Also online, and walk &amp; talk.</span>
 </div>
 </div>
-<form id="enquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="flex: 1.5 1 440px; background: #F7EEE4; border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 20px">
+<form id="enquiry" action="https://formsubmit.app/f/YOUR_FORM_ID" method="POST" style="flex: 1.5 1 440px; background: #F7EEE4; border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 20px">
 <input type="hidden" name="_subject" value="New enquiry from caitlynstjohn website">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
@@ -123,6 +118,7 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 </select></div>
 <div class="field"><label for="msg">Your message</label><textarea id="msg" name="message" rows="6" required></textarea></div>
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #55534A; line-height: 1.5"><input type="checkbox" name="consent" value="yes" required style="margin-top: 4px; width: 20px; height: 20px; accent-color: #7F5545; flex: 0 0 auto">I’m happy for Caitlyn to use these details to reply to my enquiry.</label>
+<p id="enquiry-error" role="alert" hidden style="margin: 0; color: #7F5545; font-weight: 500">Sorry, your message couldn’t be sent. Please check the details above and try again in a moment.</p>
 <button type="submit" class="btn-rust" style="align-self: flex-start; border: 0; cursor: pointer; background: #7F5545; color: #F7EEE4; font: inherit; font-weight: 500; padding: 15px 34px; border-radius: 999px">Send message</button>
 <p style="margin: 0; font-size: 14px; color: #5E5E46">This form isn’t checked for emergencies. If you need urgent help, call NHS 111 (option 2), Samaritans on 116 123, or 999.</p>
 </form>
@@ -174,11 +170,11 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
   if(!f||!window.fetch) return;
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var b=f.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Sending…';
+    var b=f.querySelector('button[type=submit]'), err=document.getElementById('enquiry-error');
+    err.hidden=true; b.disabled=true; b.textContent='Sending…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw r; f.hidden=true; f.style.display='none'; t.hidden=false; t.focus(); })
-      .catch(function(){ b.disabled=false; b.textContent='Send message';
-        alert('Sorry, your message could not be sent. Please try again, or use the Email me button.'); });
+      .catch(function(){ b.disabled=false; b.textContent='Send message'; err.hidden=false; });
   });
 })();
 </script>

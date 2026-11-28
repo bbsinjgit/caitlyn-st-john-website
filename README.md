@@ -32,13 +32,16 @@ Headings and the name in Marcellus, body text in Jost (both Google Fonts).
 
 ## Contact form
 
-The form on `contact.html` sends messages through Formspree (free for up to 50 messages a month), because GitHub Pages can't send email itself.
+The form on `contact.html` sends enquiries through FormSubmit (formsubmit.app), because GitHub Pages can't send email itself. The free plan covers 1 form and 50 messages a month.
 
-1. Sign up at formspree.io with Caitlyn's email address and create a new form.
-2. Copy the form's ID (the part after `/f/` in its endpoint, e.g. `xyzabcd`).
-3. In `contact.html`, replace `YOUR_FORM_ID` in `https://formspree.io/f/YOUR_FORM_ID` with it.
+The form is set to **Don't store (forward only)**, so each enquiry is emailed to Caitlyn and then discarded: no copy is kept in FormSubmit. Her email address is deliberately not shown anywhere on the site.
 
-Messages then arrive in her inbox. Until that's done, the form won't send.
+Setup (done once):
+
+1. Sign up at formsubmit.app with the inbox enquiries should go to, and create a form.
+2. In the form's Settings → Retention, choose **Don't store (forward only)**. Add caitlynstjohn.com to the domain allowlist.
+3. Copy the form ID (the part after `/f/` in its endpoint) and replace `YOUR_FORM_ID` in `contact.html` with it.
+4. Send a test enquiry from the live site and check it arrives, and that pressing Reply goes to the sender.
 
 ## Publishing with GitHub Pages
 
@@ -46,7 +49,6 @@ Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder
 
 ## Still to fill in
 
-- Email address: search for `[YOUR EMAIL]` (on `contact.html`)
 - Contact form ID: replace `YOUR_FORM_ID` (see Contact form above)
 - Privacy policy: search for `[Privacy policy]` (footer of every page)
 - Higher-resolution bell tent interior photo (`images/bell-tent-interior.jpg`)

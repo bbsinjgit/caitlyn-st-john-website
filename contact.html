@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Caitlyn St John Psychotherapy</title>
-<meta name="description" content="Contact Caitlyn St John by message or email to arrange a free, no-pressure 15-minute online meeting.">
+<meta name="description" content="Contact Caitlyn St John by message to arrange a free, no-pressure 15-minute online meeting.">
 <meta name="theme-color" content="#E9D4C6">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,15 +118,11 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 <option>Walk &amp; talk</option>
 </select></div>
 <div class="field"><label for="msg">Your message</label><textarea id="msg" name="message" rows="6" required></textarea></div>
-<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #55534A; line-height: 1.5"><input type="checkbox" name="consent" value="yes" required style="margin-top: 4px; width: 20px; height: 20px; accent-color: #7F5545; flex: 0 0 auto">I’m happy for Caitlyn to use these details to reply to my enquiry.</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #55534A; line-height: 1.5"><input type="checkbox" name="consent" value="yes" required style="margin-top: 4px; width: 20px; height: 20px; accent-color: #7F5545; flex: 0 0 auto">I’m happy for Caitlyn to use these details, including anything I share about my health, to reply to my enquiry. See the <a href="privacy.html">privacy policy</a>.</label>
 <p id="enquiry-error" role="alert" hidden style="margin: 0; color: #7F5545; font-weight: 500">Sorry, your message couldn’t be sent. Please check the details above and try again in a moment.</p>
 <button type="submit" class="btn-rust" style="align-self: flex-start; border: 0; cursor: pointer; background: #7F5545; color: #F7EEE4; font: inherit; font-weight: 500; padding: 15px 34px; border-radius: 999px">Send message</button>
 <p style="margin: 0; font-size: 14px; color: #5E5E46">This form isn’t checked for emergencies. If you need urgent help, call NHS 111 (option 2), Samaritans on 116 123, or 999.</p>
 </form>
-<div id="enquiry-thanks" hidden tabindex="-1" style="flex: 1.5 1 440px; background: #F7EEE4; border-radius: 20px; padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-family: Marcellus, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15">Thank you, your message has been sent.</h3>
-<p style="margin: 0; color: #55534A">I’ll be in touch by email, usually within two working days. If you need urgent help in the meantime, call NHS 111 (option 2), Samaritans on 116 123, or 999.</p>
-</div>
 </div>
 
 <!-- Footer -->
@@ -159,7 +155,7 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 </div>
 <div style="border-top: 1px solid #55554A; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px">
 <p style="margin: 0; max-width: 40em">I’m not able to offer crisis support. If you need urgent help, call NHS 111 (option 2 for mental health), Samaritans on 116 123, or 999 in an emergency.</p>
-<span>[Privacy policy]</span>
+<a href="privacy.html" class="foot-link">Privacy policy</a>
 </div>
 </div>
 </div>
@@ -167,7 +163,7 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 </div>
 <script>
 (function(){
-  var f=document.getElementById('enquiry'), t=document.getElementById('enquiry-thanks');
+  var f=document.getElementById('enquiry');
   if(!f||!window.fetch) return;
   f.addEventListener('submit',function(e){
     e.preventDefault();

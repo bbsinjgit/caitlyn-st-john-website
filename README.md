@@ -13,6 +13,8 @@ Plain HTML and CSS with no build step. Open `index.html` in a browser to preview
 | `fees.html` | Fees and practicalities, Getting started |
 | `faq.html` | FAQ |
 | `contact.html` | Contact |
+| `thanks.html` | Shown after the contact form is sent |
+| `privacy.html` | Privacy policy |
 
 The header and footer are repeated on every page, so a change to either (a new link, a new phone number) needs making in all seven files.
 
@@ -49,5 +51,4 @@ Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder
 
 ## Still to fill in
 
-- Privacy policy: search for `[Privacy policy]` (footer of every page)
 - Higher-resolution bell tent interior photo (`images/bell-tent-interior.jpg`)

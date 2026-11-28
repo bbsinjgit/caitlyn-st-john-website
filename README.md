@@ -49,6 +49,5 @@ Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder
 
 ## Still to fill in
 
-- Contact form ID: replace `YOUR_FORM_ID` (see Contact form above)
 - Privacy policy: search for `[Privacy policy]` (footer of every page)
 - Higher-resolution bell tent interior photo (`images/bell-tent-interior.jpg`)

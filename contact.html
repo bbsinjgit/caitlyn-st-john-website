@@ -104,6 +104,7 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
 </div>
 <form id="enquiry" action="https://formsubmit.app/f/vck8dga9f6" method="POST" style="flex: 1.5 1 440px; background: #F7EEE4; border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 20px">
 <input type="hidden" name="_subject" value="New enquiry from caitlynstjohn website">
+<input type="hidden" name="_redirect" value="https://caitlynstjohn.com/thanks.html">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
 <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
@@ -173,7 +174,7 @@ header a:focus-visible{outline-color:#F7EEE4 !important}
     var b=f.querySelector('button[type=submit]'), err=document.getElementById('enquiry-error');
     err.hidden=true; b.disabled=true; b.textContent='Sending…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
-      .then(function(r){ if(!r.ok) throw r; f.hidden=true; f.style.display='none'; t.hidden=false; t.focus(); })
+      .then(function(r){ if(!r.ok) throw r; window.location.href='thanks.html'; })
       .catch(function(){ b.disabled=false; b.textContent='Send message'; err.hidden=false; });
   });
 })();

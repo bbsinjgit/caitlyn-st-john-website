@@ -1,0 +1,21 @@
+name = "caitlyn-contact"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+# Serve the relay at https://api.caitlynstjohn.com
+routes = [{ pattern = "api.caitlynstjohn.com", custom_domain = true }]
+
+# Request logs off: the relay keeps no record of enquiries.
+[observability]
+enabled = false
+
+[vars]
+FROM_ADDRESS = "website@caitlynstjohn.com"
+
+[[send_email]]
+name = "EMAIL"
+
+# Set these as secrets (never commit them, as this repo is public):
+#   npx wrangler secret put TO_ADDRESS
+#   npx wrangler secret put TURNSTILE_SECRET

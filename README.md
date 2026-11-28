@@ -32,13 +32,15 @@ Headings and the name in Marcellus, body text in Jost (both Google Fonts).
 
 ## Contact form
 
-The form on `contact.html` sends messages through Formspree (free for up to 50 messages a month), because GitHub Pages can't send email itself.
+The form on `contact.html` posts to a small Cloudflare Worker at `https://api.caitlynstjohn.com` (code in `contact-worker/`). The Worker checks the visitor with Cloudflare Turnstile and a hidden spam-trap field, then emails the enquiry straight to Caitlyn with the enquirer as "reply to". Nothing is stored or logged, so no copy of an enquiry is kept anywhere but her inbox.
 
-1. Sign up at formspree.io with Caitlyn's email address and create a new form.
-2. Copy the form's ID (the part after `/f/` in its endpoint, e.g. `xyzabcd`).
-3. In `contact.html`, replace `YOUR_FORM_ID` in `https://formspree.io/f/YOUR_FORM_ID` with it.
+Her email address is deliberately not shown anywhere on the site. The inbox, and the Turnstile secret key, are set as secrets in Cloudflare rather than in this public repo.
 
-Messages then arrive in her inbox. Until that's done, the form won't send.
+Setup (done once):
+
+1. The domain's DNS is on Cloudflare, with Email Routing enabled and her inbox verified as a destination address.
+2. In `contact.html`, `TURNSTILE_SITE_KEY` is replaced with the Turnstile site key for caitlynstjohn.com.
+3. From `contact-worker/`: `npx wrangler deploy`, then `npx wrangler secret put TO_ADDRESS` and `npx wrangler secret put TURNSTILE_SECRET`.
 
 ## Publishing with GitHub Pages
 
@@ -46,7 +48,6 @@ Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder
 
 ## Still to fill in
 
-- Email address: search for `[YOUR EMAIL]` (on `contact.html`)
-- Contact form ID: replace `YOUR_FORM_ID` (see Contact form above)
+- Turnstile site key: replace `TURNSTILE_SITE_KEY` (see Contact form above)
 - Privacy policy: search for `[Privacy policy]` (footer of every page)
 - Higher-resolution bell tent interior photo (`images/bell-tent-interior.jpg`)
